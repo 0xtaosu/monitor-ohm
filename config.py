@@ -34,15 +34,6 @@ INTERVAL_SECONDS = 3600  # 1小时
 # Telegram 配置（可选）
 # ============================================================
 
-# 是否启用 Telegram 通知
-ENABLE_TELEGRAM = False
-
-# Telegram Bot Token（从 @BotFather 获取）
-TELEGRAM_BOT_TOKEN = ''
-
-# Telegram Chat IDs（可以是多个）
-TELEGRAM_CHAT_IDS = []
-
 # 示例：
 TELEGRAM_BOT_TOKEN = "8480485644:AAFePBkGME1Cm5Qw-tCXqMBHAzonxoGHMYg"  # 填入你的 Bot Token，例如: "1234567890:ABCdefGHIjklMNOpqrsTUVwxyz"
 TELEGRAM_CHAT_IDS = [-1002977436578]  # 填入 Chat ID 列表，例如: ["123456789", "987654321"]
