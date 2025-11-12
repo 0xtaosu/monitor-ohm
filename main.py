@@ -10,7 +10,7 @@ import sys
 import time
 import logging
 import csv
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from typing import Optional, Dict, Any
 from pathlib import Path
 
@@ -119,6 +119,13 @@ logger = logging.getLogger(__name__)
 telegram_bot = None
 last_daily_report_date = None
 
+# 北京时区 (UTC+8)
+BEIJING_TZ = timezone(timedelta(hours=8))
+
+def get_beijing_time() -> datetime:
+    """获取当前北京时间"""
+    return datetime.now(BEIJING_TZ)
+
 if ENABLE_TELEGRAM and TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_IDS:
     try:
         import telegram
@@ -208,9 +215,11 @@ def generate_status_message(
         status_emoji = alert_emoji
     
     # 消息头部
+    # 使用北京时间显示
+    beijing_now = get_beijing_time()
     message = f"""{title}
 
-⏰ {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
+⏰ {beijing_now.strftime('%Y-%m-%d %H:%M:%S')} (北京时间)
 OHM Cooler Loans
 📍 账户: <code>{ACCOUNT_ADDRESS[:8]}...</code>"""
     
@@ -722,10 +731,12 @@ def monitor_once(w3: Web3) -> Dict[str, Any]:
     
     # 每日报告（北京时间早上9点）
     if ENABLE_TELEGRAM:
-        current_date = datetime.now().date()
-        current_hour = datetime.now().hour
+        beijing_now = get_beijing_time()
+        current_date = beijing_now.date()
+        current_hour = beijing_now.hour
         
         if current_hour == 9 and last_daily_report_date != current_date:
+            logger.info(f"北京时间 {beijing_now.strftime('%Y-%m-%d %H:%M:%S')}，发送每日报告")
             send_daily_report(metrics)
             last_daily_report_date = current_date
     
@@ -783,9 +794,10 @@ def main():
             logger.error(f"监控失败: {e}", exc_info=True)
             
             if ENABLE_TELEGRAM:
+                beijing_now = get_beijing_time()
                 error_msg = f"""❌ <b>监控错误</b>
 
-⏰ {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
+⏰ {beijing_now.strftime('%Y-%m-%d %H:%M:%S')} (北京时间)
 OHM Cooler Loans
 📍 账户: <code>{ACCOUNT_ADDRESS[:8]}...</code>
 
