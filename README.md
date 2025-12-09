@@ -22,10 +22,9 @@
 # 安装 virtualenv
 pip install virtualenv
 # 创建虚拟环境
-python3 -m virtualenv .venv
-
+python3 -m venv myenv
 # 激活虚拟环境
-source .venv/bin/activate
+source myenv/bin/activate
 
 # 验证虚拟环境
 python --version
